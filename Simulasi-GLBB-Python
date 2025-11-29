@@ -1,0 +1,75 @@
+import matplotlib.pyplot as plt
+
+# ============================================
+# Fungsi simulasi GLBB
+# ============================================
+def simulasi_glbb(v0, a, t_max, dt):
+    """
+    Mensimulasikan gerak lurus berubah beraturan.
+    v0 : kecepatan awal (m/s)
+    a  : percepatan (m/s^2)
+    t_max : total waktu simulasi (s)
+    dt : interval waktu (s)
+    """
+
+    waktu = []
+    posisi = []
+    kecepatan = []
+
+    t = 0
+    x = 0
+
+    while t <= t_max:
+        # Menghitung kecepatan dan posisi
+        v = v0 + a * t
+        x = v0 * t + 0.5 * a * (t ** 2)
+
+        # Menyimpan hasil
+        waktu.append(t)
+        posisi.append(x)
+        kecepatan.append(v)
+
+        # If-condition: cek apakah benda mencapai kecepatan tertentu
+        if v >= 20:
+            print(f"Kecepatan mencapai 20 m/s pada t = {t:.2f} detik")
+
+        t += dt
+
+    return waktu, posisi, kecepatan
+
+# ============================================
+# MAIN PROGRAM
+# ============================================
+print("=== SIMULASI GLBB (Gerak Lurus Berubah Beraturan) ===")
+v0 = float(input("Masukkan kecepatan awal v0 (m/s): "))
+a = float(input("Masukkan percepatan a (m/s^2): "))
+t_max = float(input("Masukkan waktu simulasi (detik): "))
+
+# Menjalankan simulasi
+waktu, posisi, kecepatan = simulasi_glbb(v0, a, t_max, 0.1)
+
+# ============================================
+# Plotting grafik
+# ============================================
+plt.figure(figsize=(12,5))
+
+# Grafik posisi
+plt.subplot(1, 2, 1)
+plt.plot(waktu, posisi)
+plt.title("Grafik Posisi terhadap Waktu")
+plt.xlabel("Waktu (s)")
+plt.ylabel("Posisi (m)")
+plt.grid(True)
+
+# Grafik kecepatan
+plt.subplot(1, 2, 2)
+plt.plot(waktu, kecepatan)
+plt.title("Grafik Kecepatan terhadap Waktu")
+plt.xlabel("Waktu (s)")
+plt.ylabel("Kecepatan (m/s)")
+plt.grid(True)
+
+plt.tight_layout()
+plt.show()
+
+print("Simulasi selesai. Grafik berhasil ditampilkan.")
